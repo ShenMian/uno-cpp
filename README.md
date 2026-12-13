@@ -34,8 +34,13 @@ doxygen
 
 ## Assets
 
-- [Pixel UNO Cards](https://ivoryred.itch.io/pixel-uno-cards)
-    - **Author**: IvoryRed.
-- [Casino Audio](https://www.kenney.nl/assets/casino-audio)
-    - **Author**: Kenney.
-    - **License**: CC0.
+| Name              | Author     | License |
+| ----------------- | ---------- | ------- |
+| [Pixel UNO Cards] | [IvoryRed] | -       |
+| [Casino Audio]    | [Kenney]   | [CC0]   |
+
+[Pixel UNO Cards]: https://ivoryred.itch.io/pixel-uno-cards
+[Casino Audio]: https://www.kenney.nl/assets/casino-audio
+[IvoryRed]: https://ivoryred.itch.io/
+[Kenney]: https://kenney.nl/
+[CC0]: https://creativecommons.org/publicdomain/zero/1.0/legalcode
