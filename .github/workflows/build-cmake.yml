@@ -1,0 +1,45 @@
+name: Build cmake
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+
+    name: ${{matrix.os}}
+    runs-on: ${{matrix.os}}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup environment (Ubuntu)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt update
+          sudo apt install libxrandr-dev libxcursor-dev libxi-dev libudev-dev \
+              libfreetype-dev libflac-dev libvorbis-dev libgl1-mesa-dev \
+              libegl1-mesa-dev libharfbuzz-dev libmbedtls-dev \
+              libssh2-1-dev ninja-build
+
+      - name: Setup MSVC (Windows)
+        if: matrix.os == 'windows-latest'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Setup Ninja
+        if: runner.os != 'Linux'
+        uses: seanmiddleditch/gha-setup-ninja@v6
+        with:
+          version: 1.11.1
+
+      - name: Generate CMake cache
+        run: cmake -S . -B target/release -Wno-dev -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build (Release)
+        run: cmake --build target/release --config Release
+
+      - name: Run tests
+        if: runner.os != 'Linux'
+        run: ctest --test-dir target/release -C Release --output-on-failure
