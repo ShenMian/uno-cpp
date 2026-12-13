@@ -1,16 +1,10 @@
 module;
 
 #include <SFML/Graphics.hpp>
-#include <algorithm>
-#include <cassert>
-#include <iterator>
-#include <memory>
-#include <mutex>
-#include <optional>
-#include <utility>
-#include <vector>
 
 export module local_player;
+
+import std;
 
 import button;
 import card;

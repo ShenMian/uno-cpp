@@ -2,9 +2,10 @@ module;
 
 #include <SFML/Graphics.hpp>
 #include <SFML/Window/Mouse.hpp>
-#include <memory>
 
 export module game_over_menu;
+
+import std;
 
 import app_state;
 import text_button;

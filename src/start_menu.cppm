@@ -1,9 +1,10 @@
 module;
 
 #include <SFML/Graphics.hpp>
-#include <memory>
 
 export module start_menu;
+
+import std;
 
 import app_state;
 import button;

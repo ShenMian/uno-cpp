@@ -1,16 +1,10 @@
 module;
 
-#include <algorithm>
-#include <array>
 #include <cassert>
-#include <chrono>
-#include <cstdint>
-#include <iterator>
-#include <memory>
-#include <thread>
-#include <utility>
 
 export module ai_player;
+
+import std;
 
 import action_card;
 import card;
@@ -42,13 +36,13 @@ export class AiPlayer: public Player {
 
     Color select_wild_color() const override {
         // Choose the most common color in the player's hand.
-        std::array<uint8_t, 4> color_counts = {0, 0, 0, 0};
+        std::array<std::uint8_t, 4> color_counts = {0, 0, 0, 0};
         for (const auto& card : cards_) {
             if (auto number_card = dynamic_cast<NumberCard*>(card.get())) {
-                color_counts[static_cast<uint8_t>(number_card->color())] += 1;
+                color_counts[static_cast<std::uint8_t>(number_card->color())] += 1;
             }
             if (auto action_card = dynamic_cast<ActionCard*>(card.get())) {
-                color_counts[static_cast<uint8_t>(action_card->color())] += 1;
+                color_counts[static_cast<std::uint8_t>(action_card->color())] += 1;
             }
         }
         return static_cast<Color>(std::distance(

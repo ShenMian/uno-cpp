@@ -1,16 +1,10 @@
 module;
 
 #include <SFML/Graphics.hpp>
-#include <algorithm>
-#include <cassert>
-#include <cstdint>
-#include <memory>
-#include <optional>
-#include <ranges>
-#include <utility>
-#include <vector>
 
 export module player;
+
+import std;
 
 import card;
 import deck;

@@ -1,11 +1,10 @@
 module;
 
 #include <SFML/Graphics.hpp>
-#include <memory>
-#include <string>
-#include <utility>
 
 export module text_button;
+
+import std;
 
 import button;
 

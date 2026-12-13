@@ -1,10 +1,10 @@
 module;
 
 #include <SFML/Graphics.hpp>
-#include <memory>
-#include <utility>
 
 export module button;
+
+import std;
 
 export class Button {
   public:

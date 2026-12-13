@@ -1,11 +1,10 @@
 module;
 
 #include <SFML/Audio.hpp>
-#include <cstdlib>
-#include <format>
-#include <random>
 
 export module audio;
+
+import std;
 
 export class Audio {
   public:

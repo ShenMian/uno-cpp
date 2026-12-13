@@ -1,12 +1,10 @@
 module;
 
 #include <SFML/Graphics.hpp>
-#include <cassert>
-#include <cstdint>
-#include <optional>
-#include <vector>
 
 export module card;
+
+import std;
 
 export enum class Color : uint8_t { Red, Blue, Green, Yellow };
 

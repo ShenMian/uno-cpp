@@ -1,8 +1,6 @@
-module;
-
-#include <cstdlib>
-
 module action_card;
+
+import std;
 
 import card;
 import number_card;

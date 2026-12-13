@@ -1,12 +1,10 @@
 module;
 
 #include <SFML/Graphics.hpp>
-#include <memory>
-#include <random>
-#include <utility>
-#include <vector>
 
 export module discard_pile;
+
+import std;
 
 import card;
 import config;

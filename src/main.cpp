@@ -1,8 +1,6 @@
 #include <SFML/Graphics.hpp>
-#include <atomic>
-#include <cassert>
-#include <memory>
-#include <thread>
+
+import std;
 
 import app_state;
 import game_over_menu;

@@ -1,16 +1,10 @@
 module;
 
 #include <SFML/Graphics.hpp>
-#include <cassert>
-#include <chrono>
-#include <cstdint>
-#include <memory>
-#include <random>
-#include <thread>
-#include <utility>
-#include <vector>
 
 export module state;
+
+import std;
 
 import action_card;
 import ai_player;
