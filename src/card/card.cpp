@@ -1,4 +1,10 @@
-#include "card.hpp"
+module;
+
+#include <SFML/Graphics.hpp>
+#include <utility>
+#include <vector>
+
+module card;
 
 constexpr sf::Vector2i REGION_SIZE(50, 66);
 constexpr sf::Vector2i GRID_SIZE(8, 8);

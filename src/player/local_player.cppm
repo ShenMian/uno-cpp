@@ -1,15 +1,25 @@
-#pragma once
+module;
 
+#include <SFML/Graphics.hpp>
 #include <algorithm>
 #include <cassert>
+#include <iterator>
 #include <memory>
 #include <mutex>
 #include <optional>
+#include <utility>
+#include <vector>
 
-#include "../button.hpp"
-#include "player.hpp"
+export module local_player;
 
-class LocalPlayer: public Player {
+import button;
+import card;
+import config;
+import deck;
+import discard_pile;
+import player;
+
+export class LocalPlayer: public Player {
   public:
     LocalPlayer(
         Position position,
@@ -18,7 +28,7 @@ class LocalPlayer: public Player {
     ) :
         Player(position, deck) {}
 
-    unique_ptr<Card> play_card(const DiscardPile& discard_pile) override {
+    std::unique_ptr<Card> play_card(const DiscardPile& discard_pile) override {
         selected_card_index_ = std::nullopt;
         while (!selected_card_index_.has_value())
             ;
@@ -140,8 +150,9 @@ class LocalPlayer: public Player {
     }
 
     void render_color_picker(sf::RenderWindow& render_target) const {
-        constexpr Color PICKER_COLORS[] =
-            {Color::Red, Color::Green, Color::Blue, Color::Yellow};
+        constexpr Color PICKER_COLORS[] = {
+            Color::Red, Color::Green, Color::Blue, Color::Yellow
+        };
         constexpr sf::Color PICKER_SFML_COLORS[] = {
             sf::Color(207, 87, 60),
             sf::Color(70, 130, 50),
@@ -178,6 +189,6 @@ class LocalPlayer: public Player {
 
     mutable bool is_picking_color_ = false;
     mutable Color picked_color_;
-    mutable optional<size_t> hovered_card_index_ = std::nullopt;
-    mutable optional<size_t> selected_card_index_ = std::nullopt;
+    mutable std::optional<size_t> hovered_card_index_ = std::nullopt;
+    mutable std::optional<size_t> selected_card_index_ = std::nullopt;
 };

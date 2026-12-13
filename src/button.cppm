@@ -1,9 +1,12 @@
-#pragma once
+module;
 
 #include <SFML/Graphics.hpp>
 #include <memory>
+#include <utility>
 
-class Button {
+export module button;
+
+export class Button {
   public:
     Button(std::unique_ptr<sf::Shape> shape) : shape_(std::move(shape)) {}
 

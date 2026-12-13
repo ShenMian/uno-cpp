@@ -4,11 +4,11 @@
 #include <memory>
 #include <thread>
 
-#include "app_state.hpp"
-#include "game_over_menu.hpp"
-#include "player/player.hpp"
-#include "start_menu.hpp"
-#include "state.hpp"
+import app_state;
+import game_over_menu;
+import player;
+import start_menu;
+import state;
 
 void on_enter(AppState, sf::RenderWindow&);
 void on_exit(AppState, sf::RenderWindow&);

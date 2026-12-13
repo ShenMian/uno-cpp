@@ -1,9 +1,14 @@
-#pragma once
+module;
 
-#include "card.hpp"
+#include <cstdint>
+#include <stdexcept>
+
+export module number_card;
+
+import card;
 
 /// A number UNO card.
-class NumberCard: public Card {
+export class NumberCard: public Card {
   public:
     NumberCard(Color color, uint8_t number) : color_(color), number_(number) {
         if (number < 0 || number > 9) {

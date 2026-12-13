@@ -1,10 +1,10 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
-#include "../src/deck.hpp"
-
 #include <doctest/doctest.h>
 
 #include <random>
+
+import deck;
 
 TEST_CASE("Deck initializes with 108 cards and draws correctly") {
     std::mt19937 rng {42};

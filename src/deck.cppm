@@ -1,23 +1,24 @@
-#pragma once
+module;
 
 #include <SFML/Graphics.hpp>
 #include <algorithm>
 #include <cassert>
+#include <cstdint>
 #include <memory>
 #include <optional>
 #include <random>
+#include <ranges>
 #include <vector>
 
-#include "card/action_card.hpp"
-#include "card/number_card.hpp"
-#include "card/wild_card.hpp"
+export module deck;
 
-using std::optional;
-using std::unique_ptr;
-using std::vector;
+import action_card;
+import card;
+import number_card;
+import wild_card;
 
 /// A deck of UNO cards.
-class Deck {
+export class Deck {
   public:
     /// Constructs a deck with all 108 UNO cards.
     Deck(std::mt19937 rng) : rng_(rng) {
@@ -26,7 +27,7 @@ class Deck {
     }
 
     /// Draws a card from the deck.
-    optional<unique_ptr<Card>> draw() noexcept {
+    std::optional<std::unique_ptr<Card>> draw() noexcept {
         if (cards_.empty()) {
             initialize_cards();
         }
@@ -80,6 +81,6 @@ class Deck {
         std::ranges::shuffle(cards_, rng_);
     }
 
-    vector<unique_ptr<Card>> cards_;
+    std::vector<std::unique_ptr<Card>> cards_;
     std::mt19937 rng_;
 };

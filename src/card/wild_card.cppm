@@ -1,15 +1,20 @@
-#pragma once
+module;
 
-#include "card.hpp"
+#include <cstdint>
+#include <optional>
 
-enum class WildSymbol : uint8_t { Wild, WildDrawFour };
+export module wild_card;
+
+import card;
+
+export enum class WildSymbol : uint8_t { Wild, WildDrawFour };
 
 /// A wild UNO card.
-class WildCard: public Card {
+export class WildCard: public Card {
   public:
     WildCard(WildSymbol symbol) : symbol_(symbol) {}
 
-    optional<Color> color() const noexcept {
+    std::optional<Color> color() const noexcept {
         return color_;
     }
 
@@ -38,6 +43,6 @@ class WildCard: public Card {
     }
 
   private:
-    optional<Color> color_;
+    std::optional<Color> color_;
     WildSymbol symbol_;
 };

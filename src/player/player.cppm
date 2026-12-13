@@ -1,25 +1,31 @@
-#pragma once
+module;
 
 #include <SFML/Graphics.hpp>
+#include <algorithm>
+#include <cassert>
+#include <cstdint>
+#include <memory>
+#include <optional>
+#include <ranges>
+#include <utility>
+#include <vector>
 
-#include "../card/card.hpp"
-#include "../deck.hpp"
-#include "../discard_pile.hpp"
+export module player;
 
-using std::optional;
-using std::unique_ptr;
-using std::vector;
+import card;
+import deck;
+import discard_pile;
 
-constexpr float MAX_SPACING = 70.0f;
+export constexpr float MAX_SPACING = 70.0f;
 
-enum class Position : uint8_t { North, East, South, West };
+export enum class Position : uint8_t { North, East, South, West };
 
 /// A player in the Uno game.
-class Player {
+export class Player {
   public:
     virtual ~Player() = default;
     /// Play a card from the player's hand.
-    virtual unique_ptr<Card> play_card(const DiscardPile&) = 0;
+    virtual std::unique_ptr<Card> play_card(const DiscardPile&) = 0;
     /// Choose a color for a Wild card.
     virtual Color select_wild_color() const = 0;
 
@@ -81,7 +87,7 @@ class Player {
         }
     }
 
-    vector<unique_ptr<Card>> cards_;
+    std::vector<std::unique_ptr<Card>> cards_;
 
   private:
     void render_north_hand(sf::RenderTarget& render_target) const {

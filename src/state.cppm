@@ -1,28 +1,34 @@
-#pragma once
+module;
 
+#include <SFML/Graphics.hpp>
 #include <cassert>
 #include <chrono>
 #include <cstdint>
 #include <memory>
 #include <random>
+#include <thread>
+#include <utility>
 #include <vector>
 
-#include "app_state.hpp"
-#include "audio.hpp"
-#include "card/action_card.hpp"
-#include "card/wild_card.hpp"
-#include "deck.hpp"
-#include "discard_pile.hpp"
-#include "player/ai_player.hpp"
-#include "player/local_player.hpp"
+export module state;
 
-constexpr std::chrono::duration DRAW_CARD_DELAY =
+import action_card;
+import ai_player;
+import app_state;
+import audio;
+import deck;
+import discard_pile;
+import local_player;
+import player;
+import wild_card;
+
+export constexpr std::chrono::duration DRAW_CARD_DELAY =
     std::chrono::milliseconds(700);
 
-enum class Direction : int8_t { Clockwise = 1, CounterClockwise = -1 };
+export enum class Direction : int8_t { Clockwise = 1, CounterClockwise = -1 };
 
 /// A game state of an Uno card game.
-class State {
+export class State {
   public:
     State(sf::RenderTarget& render_target) :
         seed_(std::random_device {}()),

@@ -1,12 +1,15 @@
-#pragma once
+module;
 
 #include <SFML/Graphics.hpp>
 #include <memory>
 #include <string>
+#include <utility>
 
-#include "button.hpp"
+export module text_button;
 
-class TextButton: public Button {
+import button;
+
+export class TextButton: public Button {
   public:
     TextButton(sf::Text&& text, sf::Color text_color, sf::Color button_color) :
         Button(create_shape(button_color)),

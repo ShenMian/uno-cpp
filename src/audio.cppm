@@ -1,10 +1,13 @@
-#pragma once
+module;
 
 #include <SFML/Audio.hpp>
+#include <cstdlib>
 #include <format>
 #include <random>
 
-class Audio {
+export module audio;
+
+export class Audio {
   public:
     Audio(Audio&) = delete;
 

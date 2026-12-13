@@ -6,7 +6,7 @@ jobs:
   build:
     strategy:
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-latest]
 
     name: ${{matrix.os}}
     runs-on: ${{matrix.os}}
@@ -23,13 +23,15 @@ jobs:
               libfreetype-dev libflac-dev libvorbis-dev libgl1-mesa-dev \
               libegl1-mesa-dev libharfbuzz-dev libmbedtls-dev \
               libssh2-1-dev ninja-build
+          echo "CC=clang" >> $GITHUB_ENV
+          echo "CXX=clang++" >> $GITHUB_ENV
 
       - name: Setup MSVC (Windows)
         if: matrix.os == 'windows-latest'
         uses: ilammy/msvc-dev-cmd@v1
 
-      - name: Setup Ninja
-        if: runner.os != 'Linux'
+      - name: Setup Ninja (Windows)
+        if: matrix.os == 'windows-latest'
         uses: seanmiddleditch/gha-setup-ninja@v6
         with:
           version: 1.11.1
@@ -41,5 +43,5 @@ jobs:
         run: cmake --build target/release --config Release
 
       - name: Run tests
-        if: runner.os != 'Linux'
+        if: matrix.os == 'windows-latest'
         run: ctest --test-dir target/release -C Release --output-on-failure

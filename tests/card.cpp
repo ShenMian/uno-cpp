@@ -2,9 +2,12 @@
 
 #include <doctest/doctest.h>
 
-#include "../src/card/action_card.hpp"
-#include "../src/card/number_card.hpp"
-#include "../src/card/wild_card.hpp"
+#include <stdexcept>
+
+import action_card;
+import card;
+import number_card;
+import wild_card;
 
 TEST_CASE("NumberCard properties and behavior") {
     NumberCard red_five(Color::Red, 5);

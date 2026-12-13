@@ -1,4 +1,4 @@
-#pragma once
+module;
 
 #include <SFML/Graphics.hpp>
 #include <cassert>
@@ -6,12 +6,12 @@
 #include <optional>
 #include <vector>
 
-using std::optional;
+export module card;
 
-enum class Color : uint8_t { Red, Blue, Green, Yellow };
+export enum class Color : uint8_t { Red, Blue, Green, Yellow };
 
 /// A UNO card.
-class Card {
+export class Card {
   public:
     virtual ~Card() = default;
     /// Returns the value of the card.

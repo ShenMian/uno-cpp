@@ -1,12 +1,15 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
-#include "../src/discard_pile.hpp"
-
 #include <doctest/doctest.h>
 
-#include "../src/card/action_card.hpp"
-#include "../src/card/number_card.hpp"
-#include "../src/card/wild_card.hpp"
+#include <memory>
+
+import discard_pile;
+
+import action_card;
+import card;
+import number_card;
+import wild_card;
 
 
 TEST_CASE("DiscardPile basic operations") {

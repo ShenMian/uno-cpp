@@ -1,14 +1,16 @@
-#pragma once
+module;
 
 #include <SFML/Graphics.hpp>
 #include <memory>
 
-#include "app_state.hpp"
-#include "button.hpp"
-#include "text_button.hpp"
+export module start_menu;
+
+import app_state;
+import button;
+import text_button;
 
 /// A start menu that displays the start and exit buttons
-class StartMenu {
+export class StartMenu {
   public:
     StartMenu(const sf::RenderTarget& render_target) :
         font_("assets/fonts/arial.ttf") {

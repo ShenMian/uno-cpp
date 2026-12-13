@@ -1,7 +1,12 @@
-#include "number_card.hpp"
+module;
 
-#include "action_card.hpp"
-#include "wild_card.hpp"
+#include <cstdlib>
+
+module number_card;
+
+import action_card;
+import card;
+import wild_card;
 
 bool NumberCard::can_play_on(const Card& other) const noexcept {
     if (auto card = dynamic_cast<const NumberCard*>(&other)) {

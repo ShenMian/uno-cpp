@@ -1,15 +1,19 @@
-#pragma once
+module;
 
-#include "card.hpp"
+#include <cstdint>
 
-enum class ActionSymbol : uint8_t {
+export module action_card;
+
+import card;
+
+export enum class ActionSymbol : uint8_t {
     DrawTwo,
     Reverse,
     Skip,
 };
 
 /// An action UNO card.
-class ActionCard: public Card {
+export class ActionCard: public Card {
   public:
     ActionCard(Color color, ActionSymbol symbol) :
         color_(color),

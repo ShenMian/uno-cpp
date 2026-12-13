@@ -1,14 +1,16 @@
-#pragma once
+module;
 
 #include <SFML/Graphics.hpp>
+#include <SFML/Window/Mouse.hpp>
 #include <memory>
 
-#include "SFML/Window/Mouse.hpp"
-#include "app_state.hpp"
-#include "text_button.hpp"
+export module game_over_menu;
+
+import app_state;
+import text_button;
 
 /// A game over screen that displays the result and offers options to continue
-class GameOverMenu {
+export class GameOverMenu {
   public:
     GameOverMenu(const sf::RenderTarget& render_target, bool player_won) :
         font_("assets/fonts/arial.ttf") {
