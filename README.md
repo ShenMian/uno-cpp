@@ -4,24 +4,29 @@
 
 ### Requirements
 
-- [xmake]\: build system.
+- [CMake]
+- [Ninja]
 
-[xmake]: https://github.com/xmake-io/xmake/
+[CMake]: https://cmake.org/
+[Ninja]: https://github.com/ninja-build/ninja
 
 ### Instructions
 
 ```ps1
+# Configure
+cmake -S . -B target/release -G Ninja -DCMAKE_BUILD_TYPE=Release
+
 # Build
-xmake -y
+cmake --build target/release
 
 # Run (requires build first)
-xmake run -w .
+.\target\release\uno.exe
 
 # Test
-xmake test -w .
+ctest --test-dir target/release -C Release --output-on-failure
 
 # Generate compilation database
-xmake project -k compile_commands
+cmake -S . -B target/release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
 # Generate documentation
 doxygen

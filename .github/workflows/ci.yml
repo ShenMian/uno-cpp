@@ -5,34 +5,41 @@ on: [push, pull_request]
 jobs:
   build:
     strategy:
-        matrix:
-          os: [windows-latest, ubuntu-latest, macos-latest]
-  
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+
     name: ${{matrix.os}}
     runs-on: ${{matrix.os}}
 
     steps:
-    - name: Install Linux dependencies
-      if: runner.os == 'Linux'
-      run: |
-        sudo apt-get update
-        sudo apt-get install libxrandr-dev libxcursor-dev libxi-dev libudev-dev libflac-dev libvorbis-dev libgl1-mesa-dev libegl1-mesa-dev libfreetype-dev
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-    - name: Set up display
-      if: runner.os == 'Linux'
-      run: |
-        sudo apt-get install -y xvfb
-        export DISPLAY=:99
-        Xvfb :99 -screen 0 1024x768x16 &
+      - name: Setup environment (Ubuntu)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt update
+          sudo apt install libxrandr-dev libxcursor-dev libxi-dev libudev-dev \
+              libfreetype-dev libflac-dev libvorbis-dev libgl1-mesa-dev \
+              libegl1-mesa-dev libharfbuzz-dev libmbedtls-dev \
+              libssh2-1-dev ninja-build
 
-    - uses: xmake-io/github-action-setup-xmake@v1
+      - name: Setup MSVC (Windows)
+        if: matrix.os == 'windows-latest'
+        uses: ilammy/msvc-dev-cmd@v1
 
-    - name: Checkout
-      uses: actions/checkout@v4
+      - name: Setup Ninja
+        if: runner.os != 'Linux'
+        uses: seanmiddleditch/gha-setup-ninja@v6
+        with:
+          version: 1.11.1
 
-    - name: Build
-      run: xmake --yes
+      - name: Generate CMake cache
+        run: cmake -S . -B target/release -Wno-dev -G Ninja -DCMAKE_BUILD_TYPE=Release
 
-    - name: Run tests
-      if: runner.os != 'Linux'
-      run: xmake test --verbose --workdir=.
+      - name: Build (Release)
+        run: cmake --build target/release --config Release
+
+      - name: Run tests
+        if: runner.os != 'Linux'
+        run: ctest --test-dir target/release -C Release --output-on-failure
